@@ -296,7 +296,7 @@
 /* ---------- Narrow screens: the sidebar slides in ---------- */
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .side { position: fixed; z-index: 80; left: 0; top: 0; bottom: 0; width: 280px; transform: translateX(-102%); transition: transform 0.2s ease; }
+  .side { position: fixed; z-index: 80; left: 0; top: 0; bottom: 0; height: auto; max-height: 100dvh; width: 280px; overscroll-behavior: contain; padding-bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-102%); transition: transform 0.2s ease; }
   .side.open { transform: none; box-shadow: 10px 0 40px rgba(0, 0, 0, 0.35); }
   .scrim.show { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(15, 13, 8, 0.5); }
   .mobilebar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; padding: 10px 16px; background: var(--side-bg); color: var(--side-text); }
@@ -577,3 +577,9 @@ a.tree-name:hover { text-decoration: underline; }
 .guide-body dt { font-weight: 700; margin-top: 10px; }
 .guide-body dd { margin: 0 0 4px; color: var(--muted); }
 @media (max-width: 600px) { .guide-body { padding: 2px 18px 18px 18px; } .guide-head { padding: 14px 16px; } }
+
+/* Phone menu: the drawer is as tall as the visible screen (not the screen with the address bar hidden),
+   so the user card and Log out button are always reachable. The page behind it stays still. */
+@media (max-width: 900px) {
+  html.nav-open, html.nav-open body { overflow: hidden; }
+}

@@ -27,6 +27,12 @@ export default function App() {
   const location = useLocation();
   const [navOpen, setNavOpen] = useState(false);
 
+  // While the phone menu is open, stop the page behind it from scrolling.
+  useEffect(() => {
+    document.documentElement.classList.toggle('nav-open', navOpen);
+    return () => document.documentElement.classList.remove('nav-open');
+  }, [navOpen]);
+
   useEffect(() => {
     api('/auth/me')
       .then(setUser)
