@@ -1,0 +1,155 @@
+/* Design tokens and base styles.
+   Look: a field notebook. Warm paper, ink-dark sidebar, one vermilion accent,
+   a soft serif for headings, a mono face for the things that are code (#12, branches, commands). */
+
+:root {
+  --bg: #fdfcf9;
+  --card: #f4f2ed;        /* soft warm-gray tiles */
+  --text: #151512;
+  --muted: #6d6b63;
+  --accent: #d4431b;      /* vermilion: the pull dot, links, focus */
+  --border: #e6e2d8;
+  --ink: #151512;         /* primary buttons */
+  --on-ink: #fdfcf9;
+  --danger: #c0392b;
+  --ok: #2c7a4b;
+  --warn: #a8700a;
+  --violet: #7653c4;
+  --soft: #ebe8e0;        /* quiet fills */
+  --dots: #e9e5db;
+  --mint: #d4f3df;        /* hero card */
+  --mint-ink: #0f4a29;
+  --mint-line: #b7e5c8;
+
+  --side-bg: var(--bg);
+  --side-text: var(--text);
+  --side-muted: #6d6b63;
+  --side-line: #ebe8df;
+  --side-hover: #f4f2ed;
+  --side-active: #efede6;
+
+  --font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-head: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --radius: 12px;
+  --radius-lg: 24px;
+}
+
+/* Dark mode: follows the phone or computer, unless the person picked a theme with the toggle. */
+:root[data-theme='dark'] {
+  --bg: #121210;
+  --card: #1c1b18;
+  --text: #efebe0;
+  --muted: #9d9888;
+  --accent: #ff7d52;
+  --border: #2a2823;
+  --ink: #efebe0;
+  --on-ink: #121210;
+  --danger: #ef6a5a;
+  --ok: #55b97c;
+  --warn: #e0a640;
+  --violet: #a58bea;
+  --soft: #26241f;
+  --dots: #1d1c18;
+  --mint: #14382a;
+  --mint-ink: #b6f0cd;
+  --mint-line: #1f5a3f;
+  --side-muted: #9d9888;
+  --side-line: #24221e;
+  --side-hover: #1a1916;
+  --side-active: #23211d;
+  --lv0: #232119; --lv1: #17402a; --lv2: #1f6e39; --lv3: #35a24e; --lv4: #5fdc7a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121210;
+    --card: #1c1b18;
+    --text: #efebe0;
+    --muted: #9d9888;
+    --accent: #ff7d52;
+    --border: #2a2823;
+    --ink: #efebe0;
+    --on-ink: #121210;
+    --danger: #ef6a5a;
+    --ok: #55b97c;
+    --warn: #e0a640;
+    --violet: #a58bea;
+    --soft: #26241f;
+    --dots: #1d1c18;
+    --mint: #14382a;
+    --mint-ink: #b6f0cd;
+    --mint-line: #1f5a3f;
+    --side-muted: #9d9888;
+    --side-line: #24221e;
+    --side-hover: #1a1916;
+    --side-active: #23211d;
+    --lv0: #232119; --lv1: #17402a; --lv2: #1f6e39; --lv3: #35a24e; --lv4: #5fdc7a;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h1 { margin: 0 0 8px; font-size: 1.6rem; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+code {
+  font-family: var(--font-mono); font-size: 0.82em;
+  background: var(--soft); border-radius: 4px; padding: 1px 6px;
+}
+
+.muted { color: var(--muted); margin: 0 0 24px; line-height: 1.55; }
+.error { color: var(--danger); margin-top: 16px; font-size: 0.9rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit; font-size: 0.92rem; font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); }
+.btn:active { transform: none; box-shadow: none; }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.secondary:hover { border-color: var(--text); box-shadow: none; }
+.btn:focus-visible, .seg button:focus-visible, .side a:focus-visible, .side button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.btn.small { padding: 5px 11px; font-size: 0.82rem; }
+.btn:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }
+.danger-btn { background: var(--danger); border-color: var(--danger); color: #fff; }
+.danger-btn:hover { box-shadow: 0 6px 16px rgba(192, 57, 43, 0.3); }
+
+label { display: block; margin-bottom: 14px; font-size: 0.82rem; font-weight: 650; text-align: left; letter-spacing: 0.01em; }
+label .muted { font-weight: 400; margin: 0; }
+input, textarea, select {
+  display: block; width: 100%; margin-top: 6px; padding: 9px 11px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--text); font: inherit; font-weight: 400; font-size: 0.95rem;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.75; }

@@ -1,0 +1,14 @@
+{
+  "name": "taskboard",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Cairn: a group project task board that follows your GitHub repository",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install",
+    "start": "node backend/src/index.js",
+    "db:init": "npm --prefix backend run db:init"
+  }
+}
